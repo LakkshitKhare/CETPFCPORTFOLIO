@@ -136,6 +136,22 @@ function parseCost(val: string | undefined): number | null {
   return isNaN(num) ? null : num;
 }
 
+export function resolveProjectCost(
+  cost: string | undefined,
+  latestCapitalCost: string | undefined,
+  stage1Cost: string | undefined,
+  stage2Cost: string | undefined,
+  indicativeCost: string | undefined,
+): number | null {
+  return (
+    parseCost(cost) ??
+    parseCost(latestCapitalCost) ??
+    parseCost(stage2Cost) ??
+    parseCost(stage1Cost) ??
+    parseCost(indicativeCost)
+  );
+}
+
 /**
  * Normalizes Plant codes and clean strings
  */
@@ -259,7 +275,13 @@ export function normalizeProjectData(csvRows: string[][]): {
     const latestCapitalCostNum = parseCost(latestCapitalCostStr);
     const stage1CostNum = parseCost(stage1CostStr);
     const stage2CostNum = parseCost(stage2CostStr);
-    const costNum = parseCost(costStr) ?? latestCapitalCostNum ?? stage2CostNum ?? stage1CostNum ?? indicativeCostNum;
+    const costNum = resolveProjectCost(
+      costStr,
+      latestCapitalCostStr,
+      stage1CostStr,
+      stage2CostStr,
+      indicativeCostStr,
+    );
 
     if (costNum) {
       totalCostSum += costNum;
