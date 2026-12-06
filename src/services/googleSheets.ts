@@ -138,18 +138,8 @@ function parseCost(val: string | undefined): number | null {
 
 export function resolveProjectCost(
   cost: string | undefined,
-  latestCapitalCost: string | undefined,
-  stage1Cost: string | undefined,
-  stage2Cost: string | undefined,
-  indicativeCost: string | undefined,
-): number | null {
-  return (
-    parseCost(cost) ??
-    parseCost(latestCapitalCost) ??
-    parseCost(stage2Cost) ??
-    parseCost(stage1Cost) ??
-    parseCost(indicativeCost)
-  );
+): number {
+  return parseCost(cost) ?? 0;
 }
 
 /**
@@ -216,7 +206,7 @@ export function normalizeProjectData(csvRows: string[][]): {
     revisedTsDate: headerRow.findIndex((h) => h.includes("revised ts submission")),
     tsRevisionNo: headerRow.findIndex((h) => h.includes("ts revision number")),
     latestCapitalCost: headerRow.findIndex((h) => h.includes("latest capital cost")),
-    implementationSchedule: headerRow.findIndex((h) => h.includes("implentation schedule") || h.includes("schedule")),
+    implementationSchedule: headerRow.findIndex((h) => h.includes("schedule")),
     stage1Date: headerRow.findIndex((h) => h.includes("stage i date") || h.includes("stage 1 date")),
     stage1Cost: headerRow.findIndex((h) => h.includes("stage i cost") || h.includes("stage 1 cost")),
     nit: headerRow.findIndex((h) => h === "nit" || h.includes("nit")),
@@ -228,7 +218,7 @@ export function normalizeProjectData(csvRows: string[][]): {
     contractor: headerRow.findIndex((h) => h.includes("contractor")),
     commissionedOn: headerRow.findIndex((h) => h.includes("commissioned on")),
     currentStatus: headerRow.findIndex((h) => h === "current status"),
-    cost: headerRow.findIndex((h) => h === "cost (rs in cr)" || h.includes("cost (rs in cr)")),
+    cost: headerRow.findIndex((h) => h.replace(/\s+/g, " ") === "cost (rs in cr)"),
   };
 
   const projects: ProjectRecord[] = [];
@@ -275,35 +265,27 @@ export function normalizeProjectData(csvRows: string[][]): {
     const latestCapitalCostNum = parseCost(latestCapitalCostStr);
     const stage1CostNum = parseCost(stage1CostStr);
     const stage2CostNum = parseCost(stage2CostStr);
-    const costNum = resolveProjectCost(
-      costStr,
-      latestCapitalCostStr,
-      stage1CostStr,
-      stage2CostStr,
-      indicativeCostStr,
-    );
+    const costNum = resolveProjectCost(costStr);
 
-    if (costNum) {
-      totalCostSum += costNum;
-    }
+    totalCostSum += costNum;
 
     // Counts & Stage Costs update
     switch (normalizedStage) {
       case "STAGE 2":
         stage2Count++;
-        if (costNum) stage2CostSum += costNum;
+        stage2CostSum += costNum;
         break;
       case "STAGE 1":
         stage1Count++;
-        if (costNum) stage1CostSum += costNum;
+        stage1CostSum += costNum;
         break;
       case "UNDER CONSIDERATION":
         underConsiderationCount++;
-        if (costNum) underConsiderationCostSum += costNum;
+        underConsiderationCostSum += costNum;
         break;
       case "UNDER FORMULATION":
         underFormulationCount++;
-        if (costNum) underFormulationCostSum += costNum;
+        underFormulationCostSum += costNum;
         break;
       default:
         otherCount++;

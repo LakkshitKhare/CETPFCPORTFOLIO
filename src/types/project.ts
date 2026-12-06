@@ -42,7 +42,7 @@ export interface ProjectRecord {
   commissionedOn: string;
   currentStatus: string;
   cost: string;
-  costNum: number | null;
+  costNum: number;
   // Normalized searchable text
   searchString: string;
 }

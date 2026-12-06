@@ -69,7 +69,7 @@ export function ProjectStatusDashboard({
   };
 
   const formatCost = (val: number | undefined) => {
-    if (!val) return "₹ 0 Cr";
+    if (!val) return "₹ 0.0 Cr";
     return `₹ ${val.toLocaleString("en-IN", {
       maximumFractionDigits: 1,
       minimumFractionDigits: val % 1 !== 0 ? 1 : 0,

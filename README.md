@@ -250,7 +250,7 @@ This approach allows project information to be maintained centrally without requ
 
 The portfolio dashboard supports stage-based project cost tracking.
 
-Project costs can be associated with the project's current stage, allowing the dashboard to calculate:
+Each project's `Cost (Rs in Cr)` value is added to the total for its current stage. A dash or blank in that field counts as ₹0.0 Cr; other cost estimate fields are not used as fallbacks. The dashboard calculates:
 
 * Stage-wise total outlay
 * Overall portfolio outlay

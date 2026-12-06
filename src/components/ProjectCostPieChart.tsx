@@ -168,6 +168,7 @@ export function ProjectCostPieChart({ stats, onSelectStage }: ProjectCostPieChar
   };
 
   const formatCostCr = (val: number) => {
+    if (val === 0) return "₹ 0.0 Cr";
     return `₹ ${val.toLocaleString("en-IN", {
       maximumFractionDigits: 1,
       minimumFractionDigits: val % 1 !== 0 ? 1 : 0,
@@ -344,7 +345,7 @@ export function ProjectCostPieChart({ stats, onSelectStage }: ProjectCostPieChar
         <div className="flex items-center gap-2">
           <Info className="w-4 h-4 text-blue-600 shrink-0" />
           <span>
-            Total outlay dynamically calculated from authorized capex columns (Stage II, Stage I, and Latest Capital Cost estimates).
+            Total outlay sums each project&apos;s Cost (Rs in Cr) across the four active stages; missing or dash values count as ₹0.0 Cr.
           </span>
         </div>
 

@@ -200,7 +200,7 @@ export function ProjectPortfolioSection({
       `"${p.rawStage || p.normalizedStage}"`,
       `"${p.leadSection}"`,
       `"${p.tfl}"`,
-      `"${p.cost || ""}"`,
+      `"${p.costNum === 0 ? "0.0" : p.cost}"`,
       `"${(p.deliverables || "").replace(/"/g, '""')}"`,
       `"${p.acceptanceDate || ""}"`,
     ]);
@@ -232,7 +232,7 @@ export function ProjectPortfolioSection({
   };
 
   const formatCostBadge = (val: number | undefined) => {
-    if (!val) return "₹ 0 Cr";
+    if (!val) return "₹ 0.0 Cr";
     return `₹ ${val.toLocaleString("en-IN", {
       maximumFractionDigits: 1,
     })} Cr`;
@@ -632,7 +632,9 @@ export function ProjectPortfolioSection({
 
                         {/* Cost */}
                         <td className="px-3 py-3 text-right font-mono font-bold text-slate-900 whitespace-nowrap">
-                          {project.costNum ? `₹ ${project.costNum}` : "—"}
+                          {project.costNum === 0
+                            ? "₹ 0.0 Cr"
+                            : `₹ ${project.costNum}`}
                         </td>
 
                         {/* Action View */}
